@@ -779,29 +779,29 @@ function selectedValue(questionName) {
 function nextStep() {
   const name = questions[current].dataset.name;
 
-  if(name === 'interests') return findQuestion('fun');
-
-  if(name === 'fun') {
+  if(name === 'interests') {
     const selected = answers.interests || [];
     if(selected.includes('Music')) return findQuestion('music');
     if(selected.includes('Movies and TV shows')) return findQuestion('movieLove');
     if(selected.includes('Sports')) return findQuestion('sportType');
     if(selected.includes('Gaming')) return findQuestion('gaming');
-    return findQuestion('personality1');
+    return findQuestion('fun');
   }
+
+  if(name === 'fun') return findQuestion('personality1');
 
   if(name === 'music') {
     if((answers.interests||[]).includes('Movies and TV shows')) return findQuestion('movieLove');
     if((answers.interests||[]).includes('Sports')) return findQuestion('sportType');
     if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
-    return findQuestion('personality1');
+    return findQuestion('fun');
   }
 
   if(name === 'movieLove') {
     if(answers.movieLove === 'Just selected it') {
       if((answers.interests||[]).includes('Sports')) return findQuestion('sportType');
       if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
-      return findQuestion('personality1');
+      return findQuestion('fun');
     }
     return findQuestion('movieType');
   }
@@ -817,7 +817,7 @@ function nextStep() {
   if(name === 'favourites') {
     if((answers.interests||[]).includes('Sports')) return findQuestion('sportType');
     if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
-    return findQuestion('personality1');
+    return findQuestion('fun');
   }
 
   if(name === 'sportType') {
@@ -832,10 +832,10 @@ function nextStep() {
 
   if(name === 'realReaction' || name === 'barcaReaction' || name === 'otherSport') {
     if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
-    return findQuestion('personality1');
+    return findQuestion('fun');
   }
 
-  if(name === 'gaming') return findQuestion('personality1');
+  if(name === 'gaming') return findQuestion('fun');
   if(name === 'conversation') return findQuestion('indomyzz');
   if(name === 'indomyzz') return findQuestion('profilePicture');
   if(name === 'profilePicture') return findQuestion('finish');
