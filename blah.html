@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>t3achru :)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:#252333;
+  --muted:#858293;
+  --pink:#f18ab8;
+  --coral:#ff927e;
+  --line:#eeeaf0;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:"DM Sans",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 10%,#ffe6dc 0%,transparent 32%),
+    radial-gradient(ellipse at 90% 15%,#ffe5ed 0%,transparent 35%),
+    radial-gradient(ellipse at 75% 90%,#fff0d9 0%,transparent 35%),
+    #fffdfc;
+}
+nav {
+  max-width:1100px;
+  margin:auto;
+  padding:26px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand {
+  font:800 27px Outfit,sans-serif;
+  letter-spacing:-1px;
+  color:var(--ink);
+  text-decoration:none;
+}
+.brand span {
+  background:linear-gradient(100deg,#ffc4a3,#ff7f6a,#ff8c1a);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.nav-note {
+  font:800 14px Outfit,sans-serif;
+  letter-spacing:-0.04em;
+  color:#9b94a0;
+}
+main {
+  max-width:850px;
+  margin:35px auto 80px;
+  padding:0 22px;
+}
+.screen {display:none;animation:appear .35s ease}
+.screen.active {display:block}
+@keyframes appear {
+  from {opacity:0;transform:translateY(10px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.hero {
+  text-align:center;
+  padding:70px 0;
+}
+h1,h2,h3 {font-family:Outfit,sans-serif}
+h1 {
+  font-size:clamp(42px,7vw,72px);
+  line-height:1.1;
+  letter-spacing:-2px;
+}
+.gradient {
+  background:linear-gradient(100deg,#ffc4a3,#ff7f6a,#ff8c1a);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.subtitle {
+  color:var(--muted);
+  line-height:1.8;
+  max-width:570px;
+  margin:15px auto;
+}
+.eyebrow {
+  display:inline-block;
+  padding:9px 15px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:white;
+  color:#9992a0;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+button {
+  cursor:pointer;
+  font-family:inherit;
+}
+.cta {
+  border:0;
+  padding:16px 25px;
+  border-radius:14px;
+  background:linear-gradient(105deg,#ffc4a3,#ff7f6a,#ff8c1a);
+  color:white;
+  font-size:14px;
+  font-weight:800;
+  box-shadow:0 12px 28px #ff7f6a33;
+  transition:.2s;
+}
+.cta:hover {transform:translateY(-3px)}
+.back {
+  border:0;
+  background:transparent;
+  color:#9992a0;
+  padding:10px 0;
+  margin-bottom:15px;
+  font-weight:700;
+}
+.panel {
+  background:#ffffffdc;
+  border:1px solid white;
+  border-radius:25px;
+  padding:clamp(24px,5vw,42px);
+  box-shadow:0 20px 65px #4c34400d;
+}
+.panel h2 {
+  font-size:36px;
+  letter-spacing:-1px;
+  margin:12px 0;
+}
+.panel p {color:var(--muted);line-height:1.8}
+.progress-area {margin-bottom:28px}
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+.progress {
+  height:7px;
+  border-radius:10px;
+  background:#f1edf0;
+  overflow:hidden;
+}
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ffc4a3,#ff7f6a,#ff8c1a);
+  transition:width .3s;
+}
+.question {display:none}
+.question.active {display:block;animation:appear .3s ease}
+.question h2 {font-size:clamp(25px,4vw,34px)}
+.hint {font-size:13px;color:var(--muted);margin-top:-3px}
+.options {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:25px 0;
+}
+.option {
+  border:1px solid var(--line);
+  background:white;
+  padding:17px;
+  border-radius:15px;
+  text-align:left;
+  color:var(--ink);
+  font-weight:700;
+  transition:.2s;
+}
+.option:hover {border-color:#f2a1b9;transform:translateY(-2px)}
+.option.selected {
+  border:2px solid #f18ab8;
+  background:#fff3f6;
+}
+input,select,textarea {
+  width:100%;
+  border:1px solid #eae6ec;
+  border-radius:13px;
+  padding:15px;
+  margin:8px 0 17px;
+  font:500 14px "DM Sans",sans-serif;
+  outline:none;
+  background:white;
+  color:var(--ink);
+}
+input:focus,select:focus,textarea:focus {border-color:#f18ab8}
+label {
+  font-size:13px;
+  font-weight:700;
+}
+.field {margin-top:16px}
+.navigation {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:30px;
+  gap:12px;
+}
+.secondary {
+  border:1px solid var(--line);
+  background:white;
+  padding:14px 20px;
+  border-radius:13px;
+  color:#777;
+  font-weight:700;
+}
+.next {min-width:135px}
+.image-slot {
+  height:265px;
+  border-radius:18px;
+  margin:20px 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(120deg,#ffe8d6,#ffd4c8,#ffe0b8);
+  color:#c4654a;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  overflow:hidden;
+}
+.image-slot img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.profile-upload {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  margin:24px 0 10px;
+}
+.profile-preview {
+  width:220px;
+  height:220px;
+  border-radius:18px;
+  border:2px dashed #f0b0bd;
+  background:linear-gradient(135deg,#fff1e8,#ffe4d0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#a77e85;
+  text-align:center;
+  font-size:12px;
+  padding:12px;
+}
+.profile-preview img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.profile-file {
+  max-width:100%;
+  border:1px solid var(--line);
+  background:white;
+  padding:12px;
+  border-radius:12px;
+}
+.team-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin:25px 0;
+}
+.team {
+  border:1px solid var(--line);
+  background:white;
+  border-radius:18px;
+  padding:20px 10px;
+  text-align:center;
+  font-weight:800;
+}
+.team img {
+  width:90px;
+  height:90px;
+  object-fit:contain;
+  display:block;
+  margin:0 auto 12px;
+}
+.team.selected {
+  border:2px solid #f18ab8;
+  background:#fff5f7;
+}
+.reaction-photo {
+  position:relative;
+  height:320px;
+  max-width:460px;
+  margin:22px auto 0;
+  border-radius:18px;
+  overflow:hidden;
+  background:linear-gradient(120deg,#ffe8d6,#ffd4c8,#ffe0b8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.reaction-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:relative;
+  z-index:1;
+}
+.reaction-placeholder {
+  position:absolute;
+  padding:16px;
+  color:#c4654a;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.4px;
+  text-align:center;
+}
+.privacy {
+  background:#fff5f3;
+  padding:15px;
+  border-radius:13px;
+  color:#967a79;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:20px;
+}
+footer {
+  text-align:center;
+  padding:20px;
+  font-size:12px;
+  color:#aaa0a7;
+}
+@media(max-width:550px) {
+  .options {grid-template-columns:1fr}
+  .hero {padding:40px 0}
+  .team img {width:70px;height:70px}
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <a class="brand" href="#" onclick="showScreen('home');return false">t3achru <span>:)</span></a>
+  <div class="nav-note">made by indomyzz</div>
+</nav>
+
+<main>
+
+<!-- LANDING PAGE -->
+<section class="screen active" id="home">
+  <div class="hero">
+    <div class="eyebrow">make new friends 🌟</div>
+    <h1>Minnasat ta3aruf li talamid <span class="gradient">Lycee abdllah bnu yassin</span> 😀</h1>
+    <p class="subtitle">A fun way to discover someone from school you might have more in common with than you think.</p>
+    <button class="cta" onclick="showScreen('about')">kfsh azbi mafhmtx xr7 lya ktr →</button>
+  </div>
+</section>
+
+<!-- EXPLANATION PAGE -->
+<section class="screen" id="about">
+  <button class="back" onclick="showScreen('home')">← Back</button>
+  <div class="panel">
+    
+    <h2>Chno howa <span class="gradient">t3achru</span>?</h2>
+    <p>Hadshy kay3tik forsa t3ref 3la chi wa7d mn lycée, li ymkn ykoun 3andkom nafs l interests, hobbies, wla personality.</p>
+    <p>Kat3mer profil dyalk, katjawb 3la chi questions, w mn b3d kanhtiwk matches diawlk, people who we think youll be great friends with. Simple as that :)</p>
+    <button class="cta" onclick="startQuiz()">Yallah nbdaw →</button>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section class="screen" id="registration">
+  <button class="back" onclick="showScreen('about')">← Back</button>
+
+  <div class="panel">
+    <div class="progress-area">
+      <div class="progress-label">
+        <span>GETTING TO KNOW YOU</span>
+      </div>
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <!-- 1 GENDER -->
+    <div class="question active" data-name="gender">
+      
+      <h2>???</h2>
+      <div class="options">
+        <button class="option" data-value="Male">♂ Dry</button>
+        <button class="option" data-value="Female">♀ Bnt</button>
+      </div>
+    </div>
+
+    <!-- 2 MATCH PREFERENCE -->
+    <div class="question" data-name="looking">
+      
+      <h2>Who would you like to be friends with?</h2>
+      <div class="options">
+        <button class="option" data-value="Male">Dry</button>
+        <button class="option" data-value="Female">Bnt</button>
+        <button class="option" data-value="Both">Bjuj li kan fihum</button>
+      </div>
+    </div>
+
+    <!-- 3 PERSONAL INFO -->
+    <div class="question" data-name="basic">
+     
+      <h2>3mr(i) 3mr(i) duk lkhanat.</h2>
+
+      <div class="field">
+        <label>Smya</label>
+        <input id="firstName" placeholder="Xnu smytk?">
+      </div>
+      <div class="field">
+        <label>L3mr</label>
+        <input id="age" type="number" min="13" max="19" placeholder="l3mr diaalk">
+      </div>
+      <div class="field">
+        <label>Sankyam / 1bac / 2bac</label>
+        <input id="grade" placeholder="Fax katqra">
+      </div>
+      <div class="field">
+        <label>Instagram username</label>
+        <input id="instagram" placeholder="@username">
+      </div>
+      
+    </div>
+
+    <!-- 4 ENGLISH -->
+    <div class="question" data-name="english">
+      
+      <h2>meak mea l English?</h2>
+      <div class="options">
+        <button class="option" data-value="Yes">AH</button>
+        <button class="option" data-value="A little">xwya</button>
+        <button class="option" data-value="No">la</button>
+      </div>
+    </div>
+
+    <!-- 5 INTERESTS -->
+    <div class="question" data-name="interests">
+      
+      <h2>Xnu kay3ajbk?</h2>
+      <p class="hint">tqdr(i) tkhtary tkr mn whda.</p>
+      <div class="options">
+        <button class="option multi" data-value="Music">🎵 Music</button>
+        <button class="option multi" data-value="Movies and TV shows">🎬 Movies / TV shows</button>
+        <button class="option multi" data-value="Sports">⚽ Sports</button>
+        <button class="option multi" data-value="Gaming">🎮 Gaming</button>
+      </div>
+    </div>
+
+    <!-- 6 MUSIC -->
+    <div class="question" data-name="music">
+     
+      <h2>Top 4 favourite artists?</h2>
+      <div class="image-slot">
+        <img src="music.jpeg" >
+        
+      </div>
+      <div class="field">
+        <label>Artist 1</label><input id="artist1" placeholder="Your favourite artist">
+      </div>
+      <div class="field">
+        <label>Artist 2</label><input id="artist2" placeholder="Another favourite">
+      </div>
+      <div class="field">
+        <label>Artist 3</label><input id="artist3" placeholder="Another one">
+      </div>
+      <div class="field">
+        <label>Artist 4</label><input id="artist4" placeholder="Last one">
+      </div>
+    </div>
+
+    <!-- 7 MOVIE ENTHUSIASM -->
+    <div class="question" data-name="movieLove">
+     
+      <h2>Bsh bsh meak mea lmovies wla gha khtaritiha bax tban(i) cool z3ma? :)</h2>
+      <div class="options">
+        <button class="option" data-value="Really love movies">AH WLH TA KANTFRG FIHUM WKAYEJBUNI</button>
+        <button class="option" data-value="Just selected it">3qty bya hh</button>
+      </div>
+    </div>
+
+    <!-- 8 MOVIE TYPE -->
+    <div class="question" data-name="movieType">
+      
+      <h2>Xnu li eziz elik ktr...?</h2>
+      <div class="image-slot">
+        <img src="cinema.jpeg" >
+        
+      </div>
+      <div class="options">
+        <button class="option" data-value="Movies">Movies</button>
+        <button class="option" data-value="Series">Series</button>
+        <button class="option" data-value="Both">Bjuj</button>
+      </div>
+    </div>
+
+    <!-- 9 FAVOURITE MOVIES -->
+    <div class="question" data-name="favourites">
+      <div class="eyebrow">YOUR FAVOURITES</div>
+      <h2 id="favouriteHeading">What are your favourites?</h2>
+      <p class="hint">tqdr(i) tktb(i) gha wahed</p>
+      <input id="favourite1" placeholder="Favourite 1">
+      <input id="favourite2" placeholder="Favourite 2">
+      <input id="favourite3" placeholder="Favourite 3">
+      <input id="favourite4" placeholder="Favourite 4">
+    </div>
+
+    <!-- 10 SPORTS TYPE -->
+    <div class="question" data-name="sportType">
+      
+      <h2>Sports li eziz elik?</h2>
+      <div class="options">
+        <button class="option" data-value="Football">⚽ Football</button>
+        <button class="option" data-value="Volleyball">🏐 Volleyball</button>
+        <button class="option" data-value="Basketball">🏀 Basketball</button>
+      </div>
+    </div>
+
+    <!-- FOOTBALL TEAM -->
+    <div class="question" data-name="footballTeam">
+      
+      <h2>Okay, su2aal muhiiiim. Barca wla Madrid?</h2>
+      <p class="hint">Choose your team.</p>
+      <div class="team-grid">
+        <button class="team" data-value="FC Barcelona">
+          <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/47/FC_Barcelona_%28crest%29.svg/120px-FC_Barcelona_%28crest%29.svg.png" alt="FC Barcelona crest">
+          FC Barcelona
+        </button>
+        <button class="team" data-value="Real Madrid">
+          <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/120px-Real_Madrid_CF.svg.png" alt="Real Madrid crest">
+          Real Madrid
+        </button>
+      </div>
+    </div>
+
+    <div class="question" data-name="realReaction">
+      <div class="eyebrow">REAL MADRID</div>
+      <h2>indomyzz doesnt like u</h2>
+      <div class="reaction-photo">
+        <img src="real.jpeg" alt="indomyzz doesnt like u">
+        <span class="reaction-placeholder">Add real-reaction.jpg next to this page</span>
+      </div>
+    </div>
+
+    <div class="question" data-name="barcaReaction">
+      <div class="eyebrow">FC BARCELONA</div>
+      <h2>dima barcaa</h2>
+      <div class="reaction-photo">
+        <img src="barca.jpeg" alt="indomyzz likes u">
+        <span class="reaction-placeholder">Add barca-reaction.jpg next to this page</span>
+      </div>
+    </div>
+
+    <!-- VOLLEYBALL / BASKETBALL PLACEHOLDER -->
+    <div class="question" data-name="otherSport">
+      
+      <h2 id="otherSportHeading">7lf(i)</h2>
+      
+      <input id="otherSportAnswer" placeholder="Gul(i) wlh">
+    </div>
+
+    <!-- GAMING -->
+    <div class="question" data-name="gaming">
+      <div class="eyebrow">GAMING</div>
+      <h2>Lgames likatl3b?</h2>
+      <textarea id="games" rows="4" placeholder="..."></textarea>
+    </div>
+
+    <!-- PERSONALITY 1 -->
+    <div class="question" data-name="personality1">
+    
+      <h2>hmm intiwa2i xwya or ijtima3i?</h2>
+      <div class="options">
+        <button class="option" data-value="Introvert">Intiwa2i</button>
+        <button class="option" data-value="Extrovert">Ijtima3i</button>
+        <button class="option" data-value="In between">Bin wbin</button>
+      </div>
+    </div>
+
+    <!-- PERSONALITY 2 -->
+    <div class="question" data-name="personality2">
+   
+      <h2>Nta(i) mn dak nu3 li</h2>
+      <div class="options">
+        <button class="option" data-value="Going out with friends">Kaykhrj</button>
+        <button class="option" data-value="Staying home">Kaybqa gha fdar</button>
+       
+      </div>
+    </div>
+
+    <!-- PERSONALITY 3 -->
+    <div class="question" data-name="vibe">
+      <h2>Lvibe dialk?</h2>
+      
+      <div class="options">
+        <button class="option" data-value="Funny and energetic">Funny & energetic</button>
+        <button class="option" data-value="Calm and chill">Calm & chill</button>
+        <button class="option" data-value="Curious and intellectual">Curious & intellectual</button>
+        <button class="option" data-value="Creative and spontaneous">Creative & spontaneous</button>
+        <button class="option" data-value="A mixture">Xwya mn kulxy</button>
+      </div>
+    </div>
+
+    <!-- PERSONALITY 4 -->
+    <div class="question" data-name="conversation">
+      <div class="eyebrow">ONE LAST PERSONALITY QUESTION</div>
+      <h2>Xnahya xihaja li kat interresik bzf tqdr(i) matsalix mn lhdra fiha?</h2>
+      <textarea id="talkAbout" rows="4" placeholder="Music? Movies? Life? Random stuff? 3ibad llah????"></textarea>
+    </div>
+
+    <!-- INDOMYZZ -->
+    <div class="question" data-name="indomyzz">
+      <div class="eyebrow">THE MOST IMPORTANT QUESTION</div>
+      <h2>3ziz 3lik indomyzz? 😏</h2>
+      <div class="options">
+        <button class="option" data-value="Yes">YES</button>
+        <button class="option" data-value="Yes">YES</button>
+      </div>
+      <p class="hint">There are no wrong answers. Obviously.</p>
+    </div>
+
+    <!-- PROFILE PICTURE -->
+    <div class="question" data-name="profilePicture">
+      <div class="eyebrow">YOUR PROFILE PHOTO 📸</div>
+      <h2>Tswirtk</h2>
+      
+      <div class="profile-upload">
+        <div class="profile-preview" id="profilePreview">Your picture will appear here :)</div>
+        <label for="profilePicture">Choose your picture</label>
+        <input class="profile-file" id="profilePicture" type="file" accept="image/*">
+      </div>
+      
+    </div>
+
+    <!-- FINISH -->
+    <div class="question" data-name="finish">
+      <div class="eyebrow">YOU MADE IT 🌟</div>
+      <h2>Muhim this is still an unfinished project nqdr nzid questions akhrin, hwayj ukhrin im still looking for ideas. AND dght ela lbuttona lt7t txuf lprofile dialk kikharj</h2>
+      
+      
+      <button class="cta" onclick="showScreen('home')">Back to home :)</button>
+    </div>
+
+    <div class="navigation" id="navigation">
+      <button class="secondary" id="prevButton" onclick="previousQuestion()">← Back</button>
+      <button class="cta next" id="nextButton" onclick="nextQuestion()">Continue →</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>indomyzz ✳ t3achru :)</footer>
+
+<script>
+const answers = {};
+const questions = [...document.querySelectorAll('.question')];
+let current = 0;
+let history = [];
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startQuiz() {
+  showScreen('registration');
+  current = 0;
+  history = [0];
+  renderQuestion();
+}
+
+function renderQuestion() {
+  questions.forEach(q=>q.classList.remove('active'));
+  questions[current].classList.add('active');
+
+  const finish = questions[current].dataset.name === 'finish';
+  document.getElementById('navigation').style.display = finish ? 'none' : 'flex';
+
+  const count = questions.length - 1;
+  document.getElementById('progressFill').style.width =
+    `${(current/count)*100}%`;
+
+  document.getElementById('prevButton').style.visibility =
+    history.length <= 1 ? 'hidden' : 'visible';
+
+  document.getElementById('nextButton').textContent =
+    current === questions.length-2 ? 'Finish →' : 'Continue →';
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function selectedValue(questionName) {
+  return answers[questionName];
+}
+
+function nextStep() {
+  const name = questions[current].dataset.name;
+
+  if(name === 'interests') {
+    const selected = answers.interests || [];
+    if(selected.includes('Music')) return findQuestion('music');
+    if(selected.includes('Movies and TV shows')) return findQuestion('movieLove');
+    if(selected.includes('Sports')) return findQuestion('sportType');
+    if(selected.includes('Gaming')) return findQuestion('gaming');
+    return findQuestion('personality1');
+  }
+
+  if(name === 'music') {
+    if((answers.interests||[]).includes('Movies and TV shows')) return findQuestion('movieLove');
+    if((answers.interests||[]).includes('Sports')) return findQuestion('sportType');
+    if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
+    return findQuestion('personality1');
+  }
+
+  if(name === 'movieLove') {
+    if(answers.movieLove === 'Just selected it') {
+      if((answers.interests||[]).includes('Sports')) return findQuestion('sportType');
+      if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
+      return findQuestion('personality1');
+    }
+    return findQuestion('movieType');
+  }
+
+  if(name === 'movieType') {
+    document.getElementById('favouriteHeading').textContent =
+      answers.movieType === 'Movies' ? 'What are your favourite movies?' :
+      answers.movieType === 'Series' ? 'What are your favourite series?' :
+      'What are your top 4 favourite movies / series?';
+    return findQuestion('favourites');
+  }
+
+  if(name === 'favourites') {
+    if((answers.interests||[]).includes('Sports')) return findQuestion('sportType');
+    if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
+    return findQuestion('personality1');
+  }
+
+  if(name === 'sportType') {
+    if(answers.sportType === 'Football') return findQuestion('footballTeam');
+    return findQuestion('otherSport');
+  }
+
+  if(name === 'footballTeam') {
+    if(answers.footballTeam === 'Real Madrid') return findQuestion('realReaction');
+    if(answers.footballTeam === 'FC Barcelona') return findQuestion('barcaReaction');
+  }
+
+  if(name === 'realReaction' || name === 'barcaReaction' || name === 'otherSport') {
+    if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
+    return findQuestion('personality1');
+  }
+
+  if(name === 'gaming') return findQuestion('personality1');
+  if(name === 'conversation') return findQuestion('indomyzz');
+  if(name === 'indomyzz') return findQuestion('profilePicture');
+  if(name === 'profilePicture') return findQuestion('finish');
+
+  return current + 1;
+}
+
+function findQuestion(name) {
+  return questions.findIndex(q=>q.dataset.name===name);
+}
+
+function validateCurrent() {
+  const name = questions[current].dataset.name;
+  if(name === 'basic') {
+    const first = document.getElementById('firstName').value.trim();
+    const age = document.getElementById('age').value;
+    const grade = document.getElementById('grade').value.trim();
+    if(!first || !age || !grade) {
+      alert('3mr(i) 3mr(i) duk lkhanat.');
+      return false;
+    }
+    if(Number(age)<13 || Number(age)>19) {
+      alert('charf(a) azbi(a).');
+      return false;
+    }
+  }
+  if(name === 'footballTeam' && !answers.footballTeam) {
+    alert('Khtar Barça wla Madrid!');
+    return false;
+  }
+  if(name === 'interests' && !(answers.interests||[]).length) {
+    alert('khtar gha whda azbi(a)');
+    return false;
+  }
+  if(name === 'music') {
+    const artists = ['artist1','artist2','artist3','artist4'];
+    if(!artists.some(id=>document.getElementById(id).value.trim())) {
+      alert('wagha artist wahed ela aqal!');
+      return false;
+    }
+  }
+  if(name === 'favourites' && !['favourite1','favourite2','favourite3','favourite4'].some(id=>document.getElementById(id).value.trim())) {
+    alert('3mr(i)!');
+    return false;
+  }
+  if(name === 'gaming' && !document.getElementById('games').value.trim()) {
+    alert('gulina lgame!');
+    return false;
+  }
+  if(name === 'conversation' && !document.getElementById('talkAbout').value.trim()) {
+    alert('wagha dwi dwi!');
+    return false;
+  }
+  return true;
+}
+
+function saveTextFields() {
+  const name = questions[current].dataset.name;
+  if(name === 'basic') {
+    answers.firstName = document.getElementById('firstName').value;
+    answers.age = document.getElementById('age').value;
+    answers.grade = document.getElementById('grade').value;
+    answers.instagram = document.getElementById('instagram').value;
+  }
+  if(name === 'music') {
+    answers.artists = ['artist1','artist2','artist3','artist4'].map(id=>document.getElementById(id).value);
+  }
+  if(name === 'favourites') {
+    answers.favourites = ['favourite1','favourite2','favourite3','favourite4'].map(id=>document.getElementById(id).value);
+  }
+  if(name === 'gaming') answers.games = document.getElementById('games').value;
+  if(name === 'otherSport') answers.otherSportAnswer = document.getElementById('otherSportAnswer').value;
+  if(name === 'conversation') answers.talkAbout = document.getElementById('talkAbout').value;
+  if(name === 'profilePicture') {
+    const photo = document.getElementById('profilePicture').files[0];
+    if(photo) answers.profilePicture = photo;
+  }
+}
+
+function nextQuestion() {
+  if(!validateCurrent()) return;
+  saveTextFields();
+
+  const next = nextStep();
+  if(next < 0) return;
+
+  current = next;
+  history.push(current);
+  renderQuestion();
+}
+
+function previousQuestion() {
+  if(history.length <= 1) return;
+  history.pop();
+  current = history[history.length-1];
+  renderQuestion();
+}
+
+const profilePictureInput = document.getElementById('profilePicture');
+const profilePreview = document.getElementById('profilePreview');
+let profilePreviewUrl = null;
+
+profilePictureInput.addEventListener('change', () => {
+  const file = profilePictureInput.files && profilePictureInput.files[0];
+
+  if (profilePreviewUrl) {
+    URL.revokeObjectURL(profilePreviewUrl);
+    profilePreviewUrl = null;
+  }
+
+  profilePreview.innerHTML = '';
+
+  if (!file) {
+    profilePreview.textContent = 'Your picture will appear here :)';
+    return;
+  }
+
+  if (!file.type.startsWith('image/')) {
+    profilePreview.textContent = 'Please choose an image file.';
+    profilePictureInput.value = '';
+    return;
+  }
+
+  profilePreviewUrl = URL.createObjectURL(file);
+  const previewImage = document.createElement('img');
+  previewImage.src = profilePreviewUrl;
+  previewImage.alt = 'Your selected profile picture preview';
+  profilePreview.appendChild(previewImage);
+});
+
+document.querySelectorAll('.reaction-photo img').forEach(img=>{
+  img.addEventListener('error',()=>img.remove());
+});
+
+questions.forEach(question=>{
+  question.querySelectorAll('.option').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const name = question.dataset.name;
+      if(button.classList.contains('multi')) {
+        answers[name] = answers[name] || [];
+        const value = button.dataset.value;
+        if(answers[name].includes(value)) {
+          answers[name] = answers[name].filter(v=>v!==value);
+          button.classList.remove('selected');
+        } else {
+          answers[name].push(value);
+          button.classList.add('selected');
+        }
+      } else {
+        question.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));
+        button.classList.add('selected');
+        answers[name] = button.dataset.value;
+      }
+    });
+  });
+
+  question.querySelectorAll('.team').forEach(button=>{
+    button.addEventListener('click',()=>{
+      question.querySelectorAll('.team').forEach(b=>b.classList.remove('selected'));
+      button.classList.add('selected');
+      answers.footballTeam = button.dataset.value;
+    });
+  });
+});
+</script>
+</body>
+</html>
