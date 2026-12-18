@@ -385,6 +385,345 @@ input:focus,select:focus,textarea:focus { border-color:#c17ca9; }
 .profile-note { color:#80798c; font-size:11px; line-height:1.6; padding:0 30px 25px; }
 @media(max-width:600px) { .profile-head { align-items:center; gap:14px; padding:0 18px 20px; margin-top:-42px; } .profile-avatar { width:94px;height:94px;flex-basis:94px;border-radius:22px; } .profile-content { grid-template-columns:1fr; padding:0 18px 22px; } .profile-card.wide { grid-column:auto; } .profile-tags { padding:0 18px 20px; } .profile-actions { padding:0 18px 22px; } .profile-cover:after { right:16px; } .profile-note { padding:0 18px 20px; } }
 
+
+
+/* SCHOOL ZINE ART DIRECTION — playful, handmade, teen-made */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Patrick+Hand:wght@400&display=swap');
+
+:root {
+  --ink:#24233a;
+  --muted:#6f6c7b;
+  --pink:#f2c94c;
+  --coral:#e9a23b;
+  --line:#d9d2c6;
+  --paper:#fff9ed;
+  --blue:#5067e8;
+  --yellow:#ffe36e;
+  --lime:#d6ef78;
+}
+html { background:#f3eadb; }
+body {
+  color:var(--ink);
+  font-family:"Space Grotesk",sans-serif;
+  background-color:#f5eddf;
+  background-image:
+    radial-gradient(#d8cbb7 0.65px,transparent 0.65px),
+    linear-gradient(135deg,#f8f0e3,#eee4d5);
+  background-size:8px 8px,100% 100%;
+}
+nav {
+  max-width:1000px;
+  padding:22px 25px 12px;
+}
+.brand {
+  color:#26243b;
+  font-family:"Patrick Hand",cursive;
+  font-size:34px;
+  letter-spacing:-1px;
+  transform:rotate(-3deg);
+}
+.brand span {
+  background:none;
+  color:#f2c94c;
+  -webkit-text-fill-color:#f2c94c;
+}
+.nav-note {
+  color:#5b5b77;
+  font:500 12px "DM Mono",monospace;
+  letter-spacing:0;
+  transform:rotate(2deg);
+}
+main { max-width:900px; margin:22px auto 70px; }
+.hero {
+  position:relative;
+  padding:54px 22px 62px;
+  max-width:780px;
+  margin:auto;
+}
+.hero:before {
+  
+  display:inline-block;
+  margin:0 auto 20px;
+  padding:8px 13px;
+  color:#fff;
+  background:#5067e8;
+  border:2px solid #24233a;
+  box-shadow:3px 3px 0 #24233a;
+  font:500 10px "DM Mono",monospace;
+  letter-spacing:1px;
+  transform:rotate(-2deg);
+}
+h1,h2,h3 { font-family:"Space Grotesk",sans-serif; }
+h1 {
+  color:#25243b;
+  font-weight:700;
+  letter-spacing:-3px;
+  line-height:1.02;
+}
+.gradient {
+  background:none;
+  color:#e9a23b;
+  -webkit-text-fill-color:#e9a23b;
+  text-decoration:underline;
+  text-decoration-color:#ffcf56;
+  text-decoration-thickness:5px;
+  text-underline-offset:5px;
+}
+.subtitle {
+  color:#666174;
+  font-size:16px;
+  max-width:510px;
+}
+.eyebrow {
+  background:#ffdf69;
+  border:2px solid #26243b;
+  border-radius:4px;
+  color:#29263c;
+  box-shadow:3px 3px 0 #26243b;
+  padding:8px 12px;
+  font:500 10px "DM Mono",monospace;
+  letter-spacing:1px;
+  transform:rotate(-1deg);
+}
+.cta {
+  position:relative;
+  border:2px solid #25243b;
+  border-radius:5px;
+  padding:15px 23px;
+  background:#f2c94c;
+  color:#241f36;
+  font:700 14px "Space Grotesk",sans-serif;
+  box-shadow:4px 4px 0 #25243b;
+  transition:transform .15s,box-shadow .15s;
+}
+.cta:hover {
+  transform:translate(2px,2px) rotate(-1deg);
+  box-shadow:2px 2px 0 #25243b;
+}
+.back {
+  color:#4f5fd0;
+  font:600 13px "DM Mono",monospace;
+}
+.panel {
+  position:relative;
+  background-color:var(--paper);
+  background-image:linear-gradient(#e9e0d2 1px,transparent 1px);
+  background-size:100% 32px;
+  border:2px solid #29263c;
+  border-radius:7px;
+  padding:clamp(23px,5vw,44px);
+  box-shadow:7px 7px 0 #c9bca8;
+}
+.panel:before {
+  content:"";
+  position:absolute;
+  top:13px;
+  right:15px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#f2c94c;
+  border:2px solid #29263c;
+}
+.panel h2 {
+  color:#28263e;
+  font-size:clamp(27px,4vw,37px);
+  font-weight:700;
+  letter-spacing:-1.5px;
+}
+.panel p { color:#696477; }
+.progress-label {
+  color:#59556d;
+  font:500 10px "DM Mono",monospace;
+  letter-spacing:1px;
+}
+.progress {
+  height:9px;
+  border:1px solid #29263c;
+  border-radius:2px;
+  background:#e8dece;
+}
+.progress-fill {
+  background:repeating-linear-gradient(135deg,#f2c94c 0 8px,#ffe08a 8px 16px);
+}
+.option {
+  position:relative;
+  min-height:62px;
+  background:#fffdf7;
+  color:#28263e;
+  border:1.5px solid #aaa091;
+  border-radius:5px;
+  padding:16px;
+  font:600 14px "Space Grotesk",sans-serif;
+  box-shadow:2px 2px 0 #d4c8b8;
+  transition:transform .15s,background .15s,box-shadow .15s;
+}
+.option:nth-child(odd) { transform:rotate(-.5deg); }
+.option:nth-child(even) { transform:rotate(.5deg); }
+.option:hover {
+  border-color:#5067e8;
+  background:#f0f2ff;
+  transform:translateY(-2px) rotate(0);
+  box-shadow:3px 4px 0 #c8c9e8;
+}
+.option.selected {
+  border:2px solid #5067e8;
+  background:#e9edff;
+  color:#303b91;
+  box-shadow:3px 3px 0 #5067e8;
+}
+.hint { color:#777186; font:13px "DM Mono",monospace; line-height:1.7; }
+input,select,textarea {
+  background:#fffdf8;
+  color:#28263e;
+  border:1.5px solid #bcb19f;
+  border-radius:4px;
+  font:14px "Space Grotesk",sans-serif;
+  box-shadow:2px 2px 0 #e0d5c5;
+}
+input:focus,select:focus,textarea:focus {
+  border-color:#5067e8;
+  box-shadow:2px 2px 0 #5067e8;
+}
+label { color:#39364e; font:600 12px "DM Mono",monospace; }
+.secondary {
+  background:#fffdf7;
+  color:#4d4960;
+  border:1.5px solid #aaa091;
+  border-radius:4px;
+  box-shadow:2px 2px 0 #d4c8b8;
+  font:600 13px "Space Grotesk",sans-serif;
+}
+.image-slot,.reaction-photo {
+  border:2px solid #29263c;
+  border-radius:5px;
+  background:repeating-linear-gradient(135deg,#ffdfc7 0 12px,#ffe9d9 12px 24px);
+  color:#a34d5f;
+}
+.profile-preview {
+  border:2px dashed #5067e8;
+  border-radius:5px;
+  background:#f1edff;
+  color:#58517b;
+}
+.profile-file { background:#fffdf7; color:#28263e; }
+.team {
+  border:1.5px solid #aaa091;
+  border-radius:5px;
+  background:#fffdf7;
+  color:#28263e;
+  box-shadow:3px 3px 0 #d4c8b8;
+  transition:.15s;
+}
+.team.selected {
+  border:2px solid #5067e8;
+  background:#e9edff;
+  box-shadow:3px 3px 0 #5067e8;
+}
+.privacy {
+  background:#fff2cf;
+  border-left:4px solid #f2c94c;
+  border-radius:3px;
+  color:#6d5360;
+}
+footer {
+  color:#716a7a;
+  font:11px "DM Mono",monospace;
+  letter-spacing:.4px;
+}
+
+/* Profile card: scrapbook yearbook page */
+.profile-shell {
+  border:2px solid #29263c;
+  border-radius:7px;
+  background:#fff9ed;
+  box-shadow:7px 7px 0 #c9bca8;
+}
+.profile-cover {
+  min-height:150px;
+  border-bottom:2px solid #29263c;
+  background:
+    radial-gradient(circle at 18% 20%,#ffe08a 0 9%,transparent 9.5%),
+    radial-gradient(circle at 82% 60%,#ffe36e 0 11%,transparent 11.5%),
+    repeating-linear-gradient(135deg,#dce3ff 0 18px,#cbd5ff 18px 36px);
+}
+.profile-cover:after {
+  content:"T3ACHRU  ✳  YEARBOOK PAGE";
+  color:#29263c;
+  background:#ffdf69;
+  border:1.5px solid #29263c;
+  box-shadow:2px 2px 0 #29263c;
+  padding:7px 9px;
+  font:500 9px "DM Mono",monospace;
+}
+.profile-head { margin-top:-48px; }
+.profile-avatar {
+  border:4px solid #fff9ed;
+  outline:2px solid #29263c;
+  border-radius:5px;
+  background:#ffcfdb;
+  color:#29263c;
+}
+.profile-identity h1 { color:#29263c; }
+.profile-meta { color:#6f6879; font-family:"DM Mono",monospace; }
+.profile-tag {
+  border:1.5px solid #29263c;
+  border-radius:3px;
+  background:#ffdf69;
+  color:#29263c;
+  box-shadow:2px 2px 0 #29263c;
+  transform:rotate(-1deg);
+}
+.profile-tag:nth-child(even) { background:#dce3ff; transform:rotate(1deg); }
+.profile-content { padding-top:2px; }
+.profile-card {
+  border:1.5px solid #29263c;
+  border-radius:5px;
+  background:#fffdf7;
+  box-shadow:3px 3px 0 #e0d5c5;
+}
+.profile-card .kicker {
+  color:#5067e8;
+  font:500 10px "DM Mono",monospace;
+  letter-spacing:1px;
+}
+.profile-card .answer { color:#29263c; }
+.profile-chip {
+  border:1px solid #29263c;
+  border-radius:3px;
+  background:#fff0bf;
+  color:#29263c;
+}
+.profile-note { color:#777186; }
+.profile-actions .secondary { border-color:#aaa091; }
+
+@media(max-width:600px) {
+  nav { padding:18px 19px 8px; }
+  .nav-note { font-size:10px; }
+  .hero { padding:38px 12px 48px; }
+  h1 { letter-spacing:-2px; }
+  .panel { box-shadow:4px 4px 0 #c9bca8; }
+  .options { gap:11px; }
+  .profile-cover { min-height:125px; }
+}
+
+/* Restore the original wordmark typography only. */
+.brand {
+  font-family:Outfit,sans-serif;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-1px;
+  color:#252333;
+  transform:none;
+}
+.brand span {
+  background:linear-gradient(100deg,#ffc4a3,#ff7f6a,#ff8c1a);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+
 </style>
 </head>
 
@@ -410,10 +749,13 @@ input:focus,select:focus,textarea:focus { border-color:#c17ca9; }
 <section class="screen" id="about">
   <button class="back" onclick="showScreen('home')">← Back</button>
   <div class="panel">
-    
-    <h2>Chno howa <span class="gradient">t3achru</span>?</h2>
+    <div class="image-slot">
+      <img src="H.jpg" >
+      
+    </div>
+    <h2>Xnahuwa had <span class="gradient">t3achru</span>?</h2>
     <p>Hadshy kay3tik forsa t3ref 3la chi wa7d mn lycée, li ymkn ykoun 3andkom nafs l interests, hobbies, wla personality.</p>
-    <p>Kat3mer profil dyalk, katjawb 3la chi questions, w mn b3d kanhtiwk matches diawlk, people who we think youll be great friends with. Simple as that :)</p>
+    <p>Kat3mer profil dyalk, katjawb 3la chi questions, w mn b3d kanhtiwk matches diawlk, people who we think youll be great friends with.</p>
     <button class="cta" onclick="startQuiz()">Yallah nbdaw →</button>
   </div>
 </section>
@@ -448,6 +790,15 @@ input:focus,select:focus,textarea:focus { border-color:#c17ca9; }
         <button class="option" data-value="Male friends">Dry</button>
         <button class="option" data-value="Female friends">Bnt</button>
         <button class="option" data-value="Male & female friends">Bjuj li kan fihum</button>
+      </div>
+    </div>
+
+    <!-- FRIEND PURPOSE -->
+    <div class="question" data-name="friendPurpose">
+      <h2>What would you like to find a friend for?</h2>
+      <div class="options">
+        <button class="option" data-value="Play sports together">⚽ Play sports together</button>
+        <button class="option" data-value="Who has the same interests">✨ Someone with the same interests</button>
       </div>
     </div>
 
@@ -506,6 +857,7 @@ input:focus,select:focus,textarea:focus { border-color:#c17ca9; }
     <div class="question" data-name="music">
      
       <h2>Top 4 favourite artists?</h2>
+      <p class="hint">tqdr(i) tktb gha wahd.</p>
       <div class="image-slot">
         <img src="music.jpeg" >
         
@@ -527,7 +879,7 @@ input:focus,select:focus,textarea:focus { border-color:#c17ca9; }
     <!-- 7 MOVIE ENTHUSIASM -->
     <div class="question" data-name="movieLove">
      
-      <h2>Bsh bsh meak mea lmovies wla gha khtaritiha bax tban(i) cool z3ma? :)</h2>
+      <h2>Bsh bsh katfrg flmovies wla gha khtaritiha bax tban(i) waer z3ma</h2>
       <div class="options">
         <button class="option" data-value="Really love movies">AH WLH TA KANTFRG FIHUM WKAYEJBUNI</button>
         <button class="option" data-value="Just selected it">3qty bya hh</button>
@@ -606,14 +958,6 @@ input:focus,select:focus,textarea:focus { border-color:#c17ca9; }
       </div>
     </div>
 
-    <!-- VOLLEYBALL / BASKETBALL PLACEHOLDER -->
-    <div class="question" data-name="otherSport">
-      
-      <h2 id="otherSportHeading">7lf(i)</h2>
-      
-      <input id="otherSportAnswer" placeholder="Gul(i) wlh">
-    </div>
-
     <!-- GAMING -->
     <div class="question" data-name="gaming">
       <div class="eyebrow">GAMING</div>
@@ -626,16 +970,6 @@ input:focus,select:focus,textarea:focus { border-color:#c17ca9; }
       <h2>What do you really really like to do for fun?</h2>
       <p class="hint">Not just hobbies — what would someone actually catch you doing when you're free? wbla matdir(i) fiha krk(i) nonchalant wtktb str wahd unless u really dont wanna make any new friends but 😭 db its unfinsihed and ur prob jst one of my friends so gha khrbq ktaxf site wsf ktb xi qlwa kima kant wla dght 3la continue nixan</p>
       <textarea id="funThings" rows="4" placeholder="Going out, discovering music, drawing, playing football, gaming, taking photos, exploring new places... anything really."></textarea>
-    </div>
-    <!-- PERSONALITY 1 -->
-    <div class="question" data-name="personality1">
-    
-      <h2>hmm intiwa2i xwya or ijtima3i?</h2>
-      <div class="options">
-        <button class="option" data-value="Introvert">Intiwa2i</button>
-        <button class="option" data-value="Extrovert">Ijtima3i</button>
-  
-      </div>
     </div>
 
     <!-- PERSONALITY 2 -->
@@ -666,7 +1000,7 @@ input:focus,select:focus,textarea:focus { border-color:#c17ca9; }
     <div class="question" data-name="conversation">
       <div class="eyebrow">ONE LAST PERSONALITY QUESTION</div>
       <h2>Xnahya xihaja li kat interresik bzf tqdr(i) matsalix mn lhdra fiha?</h2>
-      <textarea id="talkAbout" rows="4" placeholder="Music? Movies? Life? Random stuff? 3ibad llah????"></textarea>
+      <textarea id="talkAbout" rows="4" placeholder="Music? Movies? Life? Random stuff? 3IBAD LLAH????"></textarea>
     </div>
 
     <!-- INDOMYZZ -->
@@ -695,8 +1029,8 @@ input:focus,select:focus,textarea:focus { border-color:#c17ca9; }
 
     <!-- FINISH -->
     <div class="question" data-name="finish">
-      <div class="eyebrow">YOU MADE IT 🌟</div>
-      <h2>Muhim this is still an unfinished project khasny nzid questions akhrin, hwayj ukhrin... im still looking for ideas blah blah blah</h2>
+      <div class="eyebrow">ayman ha hbil</div>
+      <h2>Muhim this is still an unfinished project i was jst bored khasny nzid xhal mn haja, questions akhrin, hwayj ukhrin... im still looking for ideas blah blah blah</h2>
       
       
       
@@ -779,6 +1113,10 @@ function selectedValue(questionName) {
 function nextStep() {
   const name = questions[current].dataset.name;
 
+  if(name === 'looking') return findQuestion('friendPurpose');
+
+  if(name === 'friendPurpose') return findQuestion('basic');
+
   if(name === 'interests') {
     const selected = answers.interests || [];
     if(selected.includes('Music')) return findQuestion('music');
@@ -788,7 +1126,7 @@ function nextStep() {
     return findQuestion('fun');
   }
 
-  if(name === 'fun') return findQuestion('personality1');
+  if(name === 'fun') return findQuestion('personality2');
 
   if(name === 'music') {
     if((answers.interests||[]).includes('Movies and TV shows')) return findQuestion('movieLove');
@@ -822,7 +1160,8 @@ function nextStep() {
 
   if(name === 'sportType') {
     if(answers.sportType === 'Football') return findQuestion('footballTeam');
-    return findQuestion('otherSport');
+    if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
+    return findQuestion('fun');
   }
 
   if(name === 'footballTeam') {
@@ -830,7 +1169,7 @@ function nextStep() {
     if(answers.footballTeam === 'FC Barcelona') return findQuestion('barcaReaction');
   }
 
-  if(name === 'realReaction' || name === 'barcaReaction' || name === 'otherSport') {
+  if(name === 'realReaction' || name === 'barcaReaction') {
     if((answers.interests||[]).includes('Gaming')) return findQuestion('gaming');
     return findQuestion('fun');
   }
@@ -861,6 +1200,10 @@ function validateCurrent() {
       alert('charf(a) azbi(a).');
       return false;
     }
+  }
+  if(name === 'friendPurpose' && !answers.friendPurpose) {
+    alert('Choose what you would like to find a friend for!');
+    return false;
   }
   if(name === 'footballTeam' && !answers.footballTeam) {
     alert('Khtar Barça wla Madrid!');
@@ -907,7 +1250,6 @@ function saveTextFields() {
     answers.favourites = ['favourite1','favourite2','favourite3','favourite4'].map(id=>document.getElementById(id).value);
   }
   if(name === 'gaming') answers.games = document.getElementById('games').value;
-  if(name === 'otherSport') answers.otherSportAnswer = document.getElementById('otherSportAnswer').value;
   if(name === 'conversation') answers.talkAbout = document.getElementById('talkAbout').value;
   if(name === 'fun') answers.funThings = document.getElementById('funThings').value.trim();
 }
@@ -1023,7 +1365,7 @@ function saveProfileAndShow() {
   } else {
     avatar.textContent = firstName.trim().charAt(0).toUpperCase() || '?';
   }
-  const tags = [answers.age ? `${answers.age} years old` : '', answers.gender || '', answers.personality1 || '', answers.vibe || ''].filter(Boolean);
+  const tags = [answers.age ? `${answers.age} years old` : '', answers.gender || '', answers.vibe || ''].filter(Boolean);
   document.getElementById('profileTags').innerHTML = tags.map(t=>`<span class="profile-tag">${escapeProfileText(t)}</span>`).join('');
   const artists = (answers.artists || []).filter(v=>v && v.trim());
   const favourites = (answers.favourites || []).filter(v=>v && v.trim());
@@ -1033,8 +1375,9 @@ function saveProfileAndShow() {
     profileCard('WHAT I LISTEN TO', artists),
     profileCard('MOVIES / SERIES I LIKE', favourites),
     profileCard('IM LOOKING FOR', answers.looking),
+    profileCard('WHAT I WANT A FRIEND FOR', answers.friendPurpose),
     profileCard('MY FREE-TIME VIBE', answers.personality2),
-    profileCard('SPORTS I LIKE', answers.sportType === 'Football' ? [answers.sportType, answers.footballTeam].filter(Boolean) : [answers.sportType, answers.otherSportAnswer].filter(Boolean)),
+    profileCard('SPORTS I LIKE', [answers.sportType, answers.sportType === 'Football' ? answers.footballTeam : null].filter(Boolean)),
     profileCard('GAMES I PLAY', answers.games),
     profileCard('I COULD TALK ABOUT THIS FOR HOURS', answers.talkAbout, true),
     profileCard('MY ENGLISH LEVEL', answers.english)
